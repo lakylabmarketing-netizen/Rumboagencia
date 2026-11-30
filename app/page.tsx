@@ -9,9 +9,9 @@ import { WA_HOLA, plans, servicePages, testimonials, wa } from '@/lib/content';
 
 // Fotogramas reales de A Lo Cubano para el collage de la portada (cada columna se repite para el bucle)
 const COLUMNAS = [
-  ['/portafolio/assets/pieza-4-poster.jpg', '/img/testimonio-1.webp', '/img/grabando-poster.jpg'],
-  ['/img/portada-pieza-2.webp', '/img/manuel-poster.jpg', '/portafolio/assets/pieza-3-poster.jpg'],
-  ['/img/testimonio-3.webp', '/img/testimonio-5.webp', '/img/testimonio-2.webp'],
+  ['/img/escena-plato.webp', '/img/escena-terraza.webp', '/img/escena-coctel.webp'],
+  ['/img/escena-vino.webp', '/img/grabando-poster.jpg', '/img/escena-mesas.webp'],
+  ['/img/escena-bocadillo.webp', '/img/escena-sala.webp', '/portafolio/assets/pieza-4-poster.jpg'],
 ];
 
 const PROBLEMA = [
@@ -158,8 +158,8 @@ export default function Home() {
             <h2 id="t-servicios" data-reveal className="text-[clamp(2.2rem,5vw,4rem)]">Todo lo que tu local necesita<br /><span className="text-naranja">en redes y en Google</span></h2>
             <p data-reveal className="mt-6 max-w-[40ch] text-[20px] text-gris">Cada mes preparamos, grabamos, editamos y publicamos. Tú solo tienes que abrirnos la puerta.</p>
             <div className="mt-12 grid gap-4 lg:grid-cols-[1.25fr_1fr]">
-              <div data-reveal className="card grid grid-cols-3 gap-3 p-4">
-                {[['/video/manuel-loop.mp4', '/img/manuel-poster.jpg'], ['/video/pieza-3-loop.mp4', '/portafolio/assets/pieza-3-poster.jpg'], ['/video/pieza-4-loop.mp4', '/portafolio/assets/pieza-4-poster.jpg']].map(([v, p]) => (
+              <div data-reveal className="card grid grid-cols-3 content-center gap-3 p-4">
+                {[['/video/pieza-1-loop.mp4', '/img/escena-plato.webp'], ['/video/grabando-loop.mp4', '/img/grabando-poster.jpg'], ['/video/pieza-4-loop.mp4', '/portafolio/assets/pieza-4-poster.jpg']].map(([v, p]) => (
                   <video key={v} autoPlay muted loop playsInline preload="metadata" poster={p} className="aspect-[9/16] w-full rounded-2xl object-cover" aria-label="Vídeo que hicimos para A Lo Cubano">
                     <source src={v} type="video/mp4" />
                   </video>
@@ -185,12 +185,12 @@ export default function Home() {
         <section aria-labelledby="t-grabamos" className="pb-20 md:pb-28">
           <Carrusel titulo={<h2 id="t-grabamos" data-reveal className="text-[clamp(2.2rem,5vw,4rem)]">Así grabamos<br /><span className="text-naranja">en tu local</span></h2>}>
             {[
-              ['/video/grabando-loop.mp4', '/img/grabando-poster.jpg', 'Grabando a Manuel en la terraza'],
-              ['/video/manuel-loop.mp4', '/img/manuel-poster.jpg', 'Manuel cuenta qué ha cambiado'],
-              ['', '/img/portada-pieza-2.webp', 'Antes de abrir'],
+              ['/video/grabando-loop.mp4', '/img/grabando-poster.jpg', 'Grabando en el local'],
+              ['/video/pieza-1-loop.mp4', '/img/escena-plato.webp', 'Platos que dan hambre'],
+              ['', '/img/escena-vino.webp', 'Vino y mesa puesta'],
               ['/video/pieza-4-loop.mp4', '/portafolio/assets/pieza-4-poster.jpg', 'Cumpleaños en A Lo Cubano'],
-              ['', '/img/testimonio-1.webp', 'Entrevista a Manuel'],
-              ['/video/pieza-3-loop.mp4', '/portafolio/assets/pieza-3-poster.jpg', 'Con la plantilla en la barra'],
+              ['', '/img/escena-mesas.webp', 'La terraza, lista para el servicio'],
+              ['/video/pieza-3-loop.mp4', '/img/escena-sala.webp', 'En sala, con el equipo'],
             ].map(([v, p, t]) => (
               <figure key={p} className="relative m-0 w-[72vw] max-w-[340px] shrink-0 snap-start overflow-hidden rounded-[26px]">
                 {v ? (
@@ -259,7 +259,7 @@ export default function Home() {
         {/* ── TESTIMONIOS ── */}
         <section aria-labelledby="t-opiniones" className="border-t border-line px-4 py-20 sm:px-6 md:py-28">
           <div className="mx-auto max-w-wrap">
-            <h2 id="t-opiniones" data-reveal className="text-[clamp(2.2rem,5vw,4rem)]">Lo que dice<br /><span className="text-naranja">Manuel</span></h2>
+            <h2 id="t-opiniones" data-reveal className="text-[clamp(2.2rem,5vw,4rem)]">Lo que dicen<br /><span className="text-naranja">nuestros clientes</span></h2>
             <div className="mt-12 grid gap-4 md:grid-cols-3">
               {quotes.map((t) => (
                 <figure key={t.n} data-reveal className="card m-0 flex flex-col justify-between p-8">
