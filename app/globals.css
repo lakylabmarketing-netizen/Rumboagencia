@@ -45,8 +45,7 @@ img, video { display: block; max-width: 100%; }
 :is(.pagina-clara, .claro) .etiqueta { border-color: rgba(0,0,0,.1); background: rgba(0,0,0,.035); color: #0A0A0A; box-shadow: none; }
 :is(.pagina-clara, .claro) .btn-linea { border-color: rgba(0,0,0,.18); background: rgba(0,0,0,.03); color: #0A0A0A; box-shadow: none; }
 :is(.pagina-clara, .claro) .btn-linea:hover { background: #0A0A0A; color: #fff; }
-.pagina-clara .rejilla::before { background-image: linear-gradient(rgba(0,0,0,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.05) 1px, transparent 1px); }
-.pagina-clara .rejilla::after { background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(240,78,23,.06), transparent 70%); }
+.pagina-clara .pagina-clara .rejilla::after { background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(240,78,23,.06), transparent 70%); }
 
 @layer components {
 /* Palabra clave dentro de un bloque naranja */
@@ -78,11 +77,8 @@ a.card { transition: border-color .2s; }
 a.card:hover { border-color: #F04E17; }
 }
 
-/* Rejilla tenue de fondo con luz arriba */
+/* Luz tenue arriba de algunas secciones */
 .rejilla { position: relative; isolation: isolate; }
-.rejilla::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
-  background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%); }
 .rejilla::after { content: ''; position: absolute; inset: 0 0 auto; height: 70%; z-index: -1; pointer-events: none;
   background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255,255,255,.09), transparent 70%); }
 /* Pie: el nombre en grande se apaga un poco hacia abajo */
