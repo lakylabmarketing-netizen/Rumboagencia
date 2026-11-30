@@ -42,9 +42,6 @@ const Tarjeta = ({ src, alt = '' }: { src: string; alt?: string }) => (
   <figure className="relative m-0 overflow-hidden rounded-[22px] border border-white/10">
     <img src={src} alt={alt} loading="lazy" className="aspect-[9/14] w-full object-cover" />
     <span aria-hidden className="historia absolute inset-x-3 top-3 flex gap-1.5"><i /><i /><i /></span>
-    <figcaption className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-black/55 px-3 py-1.5 text-[14px] font-semibold text-white backdrop-blur">
-      <span className="grid h-6 w-6 place-items-center rounded-full bg-naranja text-[11px] font-bold text-ink">AL</span>@alocubanofusion
-    </figcaption>
   </figure>
 );
 
