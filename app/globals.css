@@ -45,7 +45,7 @@ img, video { display: block; max-width: 100%; }
 :is(.pagina-clara, .claro) .etiqueta { border-color: rgba(0,0,0,.1); background: rgba(0,0,0,.035); color: #0A0A0A; box-shadow: none; }
 :is(.pagina-clara, .claro) .btn-linea { border-color: rgba(0,0,0,.18); background: rgba(0,0,0,.03); color: #0A0A0A; box-shadow: none; }
 :is(.pagina-clara, .claro) .btn-linea:hover { background: #0A0A0A; color: #fff; }
-.pagina-clara .pagina-clara .rejilla::after { background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(240,78,23,.06), transparent 70%); }
+.pagina-clara .rejilla::after { background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(240,78,23,.06), transparent 70%); }
 
 @layer components {
 /* Palabra clave dentro de un bloque naranja */
