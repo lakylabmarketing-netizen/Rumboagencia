@@ -138,6 +138,21 @@ export default function Home() {
               <p className="flex items-center justify-center gap-2 text-[16px] font-semibold"><span className="tracking-[.1em] text-[#F5B400]" aria-hidden>★★★★★</span> Reseñas reales en Google</p>
               <h2 id="t-resenas" className="mx-auto mt-3 max-w-[22ch] text-[clamp(1.9rem,4vw,3rem)]">Así hablan de <span className="text-naranja">A Lo Cubano</span> sus clientes</h2>
             </div>
+            {/* Vídeo testimonio de Manuel: solo se descarga al darle al play */}
+            <div className="mx-auto mt-10 grid max-w-4xl items-center gap-8 md:grid-cols-[minmax(0,320px)_1fr]">
+              <figure className="m-0 mx-auto w-full max-w-[320px]">
+                <video controls preload="none" playsInline poster="/img/testimonio-3.webp" className="aspect-[9/16] w-full rounded-3xl bg-black object-cover shadow-[0_30px_70px_-35px_rgba(0,0,0,.6)]" aria-label="Vídeo: Manuel, dueño de A Lo Cubano, cuenta qué ha cambiado en tres meses">
+                  <source src="/video/testimonio-3.mp4" type="video/mp4" />
+                </video>
+              </figure>
+              <div className="text-center md:text-left">
+                <p className="text-[15px] font-semibold uppercase tracking-[.08em] text-naranja">Vídeo · 1 min</p>
+                <p className="mt-3 text-[17px] text-gris">Le preguntamos a Manuel qué ha cambiado en estos tres meses:</p>
+                <blockquote className="m-0 mt-3 text-[clamp(1.5rem,3vw,2.1rem)] font-semibold leading-tight">«Estamos repletos de clientes que vienen a vernos por las redes.»</blockquote>
+                <p className="mt-4 text-[16px] text-gris">Manuel, dueño de A Lo Cubano (Roquetas de Mar)</p>
+              </div>
+            </div>
+
             {/* En móvil se deslizan de lado (se ve asomar la siguiente); en ordenador, muro en columnas */}
             <div className="-mx-4 mt-8 flex snap-x snap-mandatory items-start gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:mt-10 sm:block sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 sm:[column-fill:_balance] sm:columns-2 lg:columns-3">
               {RESENAS.map(([r, w, h, alt]) => (
