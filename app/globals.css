@@ -110,3 +110,6 @@ a.card:hover { border-color: #F04E17; }
   .col-sube, .col-baja, .cinta, .historia > i:first-child::after { animation: none; }
   .con-reveal [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* Fotos del equipo en la portada: se funden con el fondo blanco por abajo */
+.foto-equipo { mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 60% 75% at 50% 45%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 60% 75% at 50% 45%, #000 60%, transparent 100%); }

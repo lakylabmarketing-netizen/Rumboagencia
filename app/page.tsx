@@ -3,27 +3,10 @@ import Footer from '@/components/Footer';
 import Icon, { WhatsIcon } from '@/components/Icon';
 import Reveal from '@/components/Reveal';
 import CountUp from '@/components/CountUp';
-import Galeria, { type Foto } from '@/components/Galeria';
 import FormPlan from '@/components/FormPlan';
 import { WA_HOLA, plans, servicePages, testimonials, wa } from '@/lib/content';
 
 // Página de venta: arriba (antes de hacer scroll) todo lo necesario para decidir; debajo, pruebas y explicación.
-
-const FOTOS: Foto[] = [
-  { src: '/img/grabando-poster.jpg', video: '/video/grabando-loop.mp4', alt: 'Grabando un vídeo en la terraza de A Lo Cubano', etiqueta: 'Grabamos en tu local' },
-  { src: '/img/escena-plato.webp', alt: 'Plato de carne de A Lo Cubano', etiqueta: 'Tus platos' },
-  { src: '/img/escena-vino.webp', alt: 'Vino y mesa puesta en A Lo Cubano', etiqueta: 'Tu carta' },
-  { src: '/img/escena-terraza.webp', alt: 'Terraza decorada para un cumpleaños', etiqueta: 'Tus eventos' },
-  { src: '/img/escena-mesas.webp', alt: 'Mesas preparadas en la terraza', etiqueta: 'Tu local' },
-  { src: '/img/escena-sala.webp', alt: 'La sala de A Lo Cubano con el equipo', etiqueta: 'Tu equipo' },
-];
-
-const BENEFICIOS = [
-  ['Más gente te encuentra en Google', 'A Lo Cubano: más de 18.000 personas vieron su ficha en tres meses.'],
-  ['Reseñas de 5 estrellas que convencen', 'De 12 a más de 150 reseñas, todas de cinco estrellas.'],
-  ['Vídeos que ve la gente de tu zona', 'Más de 430.000 visualizaciones en TikTok, empezando sin cuenta.'],
-  ['Tú no haces nada', 'Vamos a tu local, grabamos, editamos y publicamos nosotros.'],
-];
 
 const DUDAS_ARRIBA = [
   ['¿Tengo que salir yo en los vídeos?', 'No. Se puede grabar todo centrado en tu local, tus platos y tu espacio. Lo decides antes de grabar.'],
@@ -34,7 +17,7 @@ const DUDAS_ARRIBA = [
 const DUDAS_ABAJO = [
   ['¿Cuánto cuesta?', 'Depende del paquete que elijas. Escríbenos por WhatsApp y te pasamos el precio sin compromiso.'],
   ['¿Cuándo voy a notar algo?', 'El primer mes se nota en la presencia: publicas de forma constante. El movimiento de clientes suele llegar entre el segundo y el tercer mes.'],
-  ['¿Qué tipo de negocios lleváis?', 'Restauración y ocio: restaurantes, bares, cafeterías y locales de ocio de Almería.'],
+  ['¿Qué tipo de negocios lleváis?', 'Negocios locales de Almería: restaurantes, tiendas, clínicas, gimnasios, talleres… Trabajamos sobre todo con negocios que facturan más de 200.000 € al año.'],
 ];
 
 const PASOS = [
@@ -91,59 +74,52 @@ export default function Home() {
       <Nav />
       <Reveal />
       <main id="contenido" className="pagina-clara">
-        {/* ── ARRIBA: todo lo necesario para decidir ── */}
-        <section aria-labelledby="t-hero" className="rejilla relative px-4 pb-16 pt-8 sm:px-6 md:pb-24">
-          <div className="mx-auto grid max-w-wrap items-start gap-10 lg:grid-cols-[.95fr_1.05fr]">
-            {/* Carrusel de fotos */}
-            <div className="order-2 lg:sticky lg:top-28 lg:order-none"><Galeria fotos={FOTOS} /></div>
+        {/* ── ARRIBA: una pregunta, una prueba y un botón (above the fold) ── */}
+        <section aria-labelledby="t-hero" className="relative overflow-hidden px-4 pb-14 pt-6 sm:px-6 md:pb-20">
+          {/* Fotos del equipo a los lados (en ordenador) */}
+          <img src="/img/equipo-1.webp" alt="" aria-hidden width={640} height={853} className="foto-equipo pointer-events-none absolute bottom-0 left-[max(0px,calc(50%-760px))] hidden h-[440px] w-auto lg:block xl:h-[500px]" />
+          <img src="/img/equipo-2.webp" alt="" aria-hidden width={640} height={772} className="foto-equipo pointer-events-none absolute bottom-0 right-[max(0px,calc(50%-760px))] hidden h-[440px] w-auto lg:block xl:h-[500px]" />
 
+          <div className="relative mx-auto max-w-[820px] text-center">
+            {/* En móvil, las dos caras pequeñas arriba */}
+            <div className="mb-5 flex justify-center -space-x-3 lg:hidden">
+              <img src="/img/equipo-1.webp" alt="" width={64} height={64} className="h-16 w-16 rounded-full object-cover object-top ring-4 ring-white" />
+              <img src="/img/equipo-2.webp" alt="" width={64} height={64} className="h-16 w-16 rounded-full object-cover object-top ring-4 ring-white" />
+            </div>
+            <p className="etiqueta">Marketing para negocios locales en Almería</p>
+            <h1 id="t-hero" className="mt-6 text-[clamp(2.4rem,6vw,4.6rem)] uppercase leading-[1.02]">¿Quieres más clientes <span className="text-naranja">en tu negocio?</span></h1>
+            <p className="mx-auto mt-6 max-w-[38ch] text-[clamp(1.15rem,1.8vw,1.4rem)] leading-[1.45] text-gris">
+              Llevamos a un restaurante de Roquetas de <b className="text-current">12 a 151 reseñas</b> y a <b className="text-current">18.000 personas</b> viendo su ficha de Google en tres meses.
+            </p>
+            <a href="#plan" className="btn btn-naranja mt-9 w-full max-w-[520px] justify-center !px-8 text-[clamp(1.15rem,2vw,1.4rem)] uppercase">Quiero más clientes</a>
+            {/* Quitar el riesgo, justo debajo del botón */}
+            <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px] text-gris">
+              {['Gratis y sin compromiso', 'Respuesta en 24 h', 'Primeros vídeos en 7 días'].map((t) => (
+                <li key={t} className="flex items-center gap-2"><Icon name="check" className="h-4 w-4 text-naranja" />{t}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ── REGALO + FORMULARIO QUE FILTRA ── */}
+        <section id="plan" aria-labelledby="t-plan" className="scroll-mt-24 border-t border-line px-4 py-16 sm:px-6 md:py-20">
+          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-start">
             <div>
-              <p className="etiqueta">Marketing para restauración y ocio en Almería</p>
-              <h1 id="t-hero" className="mt-5 text-[clamp(2.2rem,4.6vw,3.8rem)]">En invierno tu local no tiene por qué <span className="text-naranja">estar vacío</span></h1>
-              <p className="mt-5 max-w-[44ch] text-[clamp(1.1rem,1.6vw,1.3rem)] leading-[1.5] text-gris">
-                Grabamos tus vídeos, los publicamos en tus redes y cuidamos tu ficha de Google para que te lleguen clientes.
-              </p>
-
-              {/* Formulario arriba del todo (above the fold), con las garantías debajo */}
-              <div id="plan" className="card mt-6 scroll-mt-28 p-5 ring-1 ring-naranja/50 shadow-[0_0_80px_-30px_rgba(240,78,23,.55)] sm:p-7">
-                <p className="text-[15px] font-semibold uppercase tracking-[.08em] text-naranja">Regalo</p>
-                <p className="mt-1 text-[clamp(1.3rem,2.2vw,1.6rem)] font-semibold leading-snug">Llévate gratis el Kit 100 reseñas en 90 días</p>
-                <p className="mt-1 text-[15px] text-gris">El sistema con el que A Lo Cubano pasó de 12 a 151 reseñas. Contesta 10 preguntas rápidas.</p>
-                <div className="mt-5"><FormPlan /></div>
-                <ul className="mt-5 grid gap-1.5 border-t border-line pt-4 text-[15px] text-gris">
-                  {['Gratis y sin compromiso', 'Te contestamos en menos de 24 h', 'Si facturas más de 200.000 €, revisión frente a tu competencia incluida'].map((t) => (
-                    <li key={t} className="flex items-start gap-2"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-naranja" />{t}</li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Beneficios */}
-              <ul className="mt-7 grid gap-3">
-                {BENEFICIOS.map(([t, d]) => (
-                  <li key={t} className="flex gap-3">
-                    <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-naranja text-ink"><Icon name="check" className="h-4 w-4" /></span>
-                    <span><b className="block text-[18px] font-semibold">{t}</b><span className="text-[16px] text-gris">{d}</span></span>
-                  </li>
+              <p className="etiqueta">Regalo</p>
+              <h2 id="t-plan" className="mt-5 text-[clamp(2rem,4.4vw,3.4rem)]">Llévate gratis el Kit <span className="text-naranja">100 reseñas en 90 días</span></h2>
+              <p className="mt-5 max-w-[46ch] text-[18px] text-gris">Contesta 10 preguntas rápidas sobre tu negocio y descárgalo al momento.</p>
+              <ul className="mt-6 grid gap-2 text-[17px]">
+                {['Test: la nota de tu ficha de Google, sobre 100', 'Lo que se lleva tu competencia', 'Frases para pedir la reseña y 15 respuestas para copiar', '30 ideas de vídeo con la primera frase escrita', 'Plan de 90 días y carteles con tu QR para imprimir'].map((t) => (
+                  <li key={t} className="flex gap-3"><Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-naranja" />{t}</li>
                 ))}
               </ul>
-
-              {/* Oferta + llamada a la acción */}
-              <div className="card mt-8 p-6 ring-1 ring-naranja/50 shadow-[0_0_80px_-30px_rgba(240,78,23,.55)]">
-                <p className="text-[15px] font-semibold uppercase tracking-[.08em] text-gris">Para empezar</p>
-                <p className="mt-2 text-[clamp(1.3rem,2.2vw,1.6rem)] font-semibold leading-snug">Una campaña en tu local para que te vean ya: vídeos, stories y publicaciones listos para tus redes.</p>
-                <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-                  <a href={WA_HOLA} target="_blank" rel="noopener" className="btn btn-whatsapp flex-1"><WhatsIcon className="h-7 w-7" /> Quiero llenar mi local</a>
-                  <a href="#plan" className="btn btn-linea">Quiero el kit gratis</a>
-                </div>
-                {/* Quitar el riesgo */}
-                <p className="mt-4 flex items-start gap-2 text-[15px] text-gris"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-naranja" />Campaña única, sin permanencia. Te contestamos en menos de 24 h y te decimos qué haríamos, sin compromiso.</p>
-              </div>
-
-              {/* Dudas que frenan la compra */}
-              <div className="mt-6 grid gap-2">
-                {DUDAS_ARRIBA.map(([q, a]) => <Duda key={q} q={q} a={a} />)}
-              </div>
+              <p className="card mt-7 p-5 text-[16px]"><b>¿Facturas más de 200.000 € al año?</b> Además revisamos a mano tu ficha frente a tus 3 competidores y te damos un plan de 90 días para tu negocio, en una llamada de 20 minutos.</p>
+              <p className="mt-6 text-[16px] text-gris">¿Prefieres hablar ya? <a href={WA_HOLA} target="_blank" rel="noopener" className="font-semibold text-current underline underline-offset-4">Escríbenos por WhatsApp</a>.</p>
             </div>
+            <div className="card p-6 ring-1 ring-naranja/50 shadow-[0_0_80px_-30px_rgba(240,78,23,.55)] sm:p-8"><FormPlan /></div>
+          </div>
+          <div className="mx-auto mt-12 grid max-w-6xl gap-2 md:grid-cols-3">
+            {DUDAS_ARRIBA.map(([q, a]) => <Duda key={q} q={q} a={a} />)}
           </div>
         </section>
 

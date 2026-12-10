@@ -6,14 +6,14 @@ const SITE = process.env.URL || 'https://rumboagencia.info';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: 'Rumbo · Marketing para restauración y ocio en Almería', template: '%s · Rumbo' },
-  description: 'Marketing para restauración y ocio en Almería: en invierno tu local no tiene por qué estar vacío. Grabamos tu local y lo movemos en redes y en Google.',
+  title: { default: 'Rumbo · Marketing para negocios locales en Almería', template: '%s · Rumbo' },
+  description: 'Marketing para negocios locales en Almería: más clientes desde Google y redes. Grabamos tus vídeos, los publicamos y cuidamos tu ficha de Google.',
   icons: { icon: '/img/favicon-32.png', apple: '/img/apple-touch-icon.png' },
   openGraph: {
     type: 'website', locale: 'es_ES', siteName: 'Rumbo', url: SITE + '/',
-    title: 'Rumbo · Marketing para restauración y ocio en Almería',
-    description: 'En invierno tu local no tiene por qué estar vacío. Marketing para restauración y ocio en Almería.',
-    images: [{ url: '/img/og-rumbo.jpg', width: 1200, height: 630, alt: 'Rumbo, marketing para restauración y ocio en Almería' }],
+    title: 'Rumbo · Marketing para negocios locales en Almería',
+    description: '¿Quieres más clientes en tu negocio? Marketing para negocios locales en Almería.',
+    images: [{ url: '/img/og-rumbo.jpg', width: 1200, height: 630, alt: 'Rumbo, marketing para negocios locales en Almería' }],
   },
   twitter: { card: 'summary_large_image' },
 };
