@@ -113,3 +113,8 @@ a.card:hover { border-color: #F04E17; }
 
 /* Fotos del equipo en la portada: se funden con el fondo blanco por abajo */
 .foto-equipo { mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 60% 75% at 50% 45%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 60% 75% at 50% 45%, #000 60%, transparent 100%); }
+
+/* Fondo de la portada: gris cálido muy suave con un halo naranja detrás del titular */
+.hero-fondo { background:
+  radial-gradient(ellipse 55% 45% at 50% 38%, rgba(240,78,23,.10), transparent 70%),
+  linear-gradient(to bottom, #fff, #F4F2EF 22%, #F7F5F2 75%, #fff); }

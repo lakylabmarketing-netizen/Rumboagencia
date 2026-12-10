@@ -75,7 +75,7 @@ export default function Home() {
       <Reveal />
       <main id="contenido" className="pagina-clara">
         {/* ── ARRIBA: una pregunta, una prueba y un botón (above the fold) ── */}
-        <section aria-labelledby="t-hero" className="relative overflow-hidden px-4 pb-14 pt-6 sm:px-6 md:pb-20">
+        <section aria-labelledby="t-hero" className="hero-fondo relative overflow-hidden px-4 pb-14 pt-6 sm:px-6 md:pb-20">
           {/* Fotos del equipo a los lados (en ordenador) */}
           <img src="/img/equipo-1.webp" alt="" aria-hidden width={640} height={853} className="foto-equipo pointer-events-none absolute bottom-0 left-[max(0px,calc(50%-760px))] hidden h-[440px] w-auto lg:block xl:h-[500px]" />
           <img src="/img/equipo-2.webp" alt="" aria-hidden width={640} height={772} className="foto-equipo pointer-events-none absolute bottom-0 right-[max(0px,calc(50%-760px))] hidden h-[440px] w-auto lg:block xl:h-[500px]" />
@@ -87,17 +87,27 @@ export default function Home() {
               <img src="/img/equipo-2.webp" alt="" width={64} height={64} className="h-16 w-16 rounded-full object-cover object-top ring-4 ring-white" />
             </div>
             <p className="etiqueta">Marketing para negocios locales en Almería</p>
-            <h1 id="t-hero" className="mt-6 text-[clamp(2.4rem,6vw,4.6rem)] uppercase leading-[1.02]">¿Quieres más clientes <span className="text-naranja">en tu negocio?</span></h1>
-            <p className="mx-auto mt-6 max-w-[38ch] text-[clamp(1.15rem,1.8vw,1.4rem)] leading-[1.45] text-gris">
+            <h1 id="t-hero" className="mt-6 text-[clamp(2.3rem,5.4vw,4rem)] uppercase leading-[1.02]">¿Quieres más clientes <span className="text-naranja">en tu negocio?</span></h1>
+            <p className="mx-auto mt-5 max-w-[40ch] text-[clamp(1.1rem,1.7vw,1.3rem)] leading-[1.45] text-gris">
               Llevamos a un restaurante de Roquetas de <b className="text-current">12 a 151 reseñas</b> y a <b className="text-current">18.000 personas</b> viendo su ficha de Google en tres meses.
             </p>
-            <a href="#plan" className="btn btn-naranja mt-9 w-full max-w-[520px] justify-center !px-8 text-[clamp(1.15rem,2vw,1.4rem)] uppercase">Quiero más clientes</a>
+            {/* Prueba social real: reseñas de A Lo Cubano y la frase de Manuel */}
+            <div className="mx-auto mt-7 flex max-w-[560px] items-center gap-4 rounded-3xl border border-line bg-white/80 p-4 text-left shadow-[0_20px_60px_-35px_rgba(0,0,0,.35)] backdrop-blur">
+              <img src="/img/manuel-cara.webp" alt="Manuel, dueño de A Lo Cubano" width={64} height={64} className="h-16 w-16 shrink-0 rounded-full object-cover" />
+              <div>
+                <p className="flex flex-wrap items-center gap-x-2 text-[15px] font-semibold"><span className="tracking-[.1em] text-[#F5B400]" aria-label="5 estrellas">★★★★★</span><span className="whitespace-nowrap">151 reseñas en Google</span></p>
+                <p className="mt-1 text-[16px] leading-snug">«Estamos repletos de clientes que vienen a vernos por las redes.»</p>
+                <p className="mt-1 text-[14px] text-gris">Manuel, dueño de A Lo Cubano (Roquetas de Mar)</p>
+              </div>
+            </div>
+            <a href="#plan" className="btn btn-naranja mt-7 w-full max-w-[520px] justify-center !px-8 text-[clamp(1.15rem,2vw,1.4rem)] uppercase">Quiero más clientes</a>
             {/* Quitar el riesgo, justo debajo del botón */}
             <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px] text-gris">
               {['Gratis y sin compromiso', 'Respuesta en 24 h', 'Primeros vídeos en 7 días'].map((t) => (
                 <li key={t} className="flex items-center gap-2"><Icon name="check" className="h-4 w-4 text-naranja" />{t}</li>
               ))}
             </ul>
+
           </div>
         </section>
 
