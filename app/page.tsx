@@ -8,6 +8,19 @@ import { WA_HOLA, plans, servicePages, testimonials, wa } from '@/lib/content';
 
 // Página de venta: arriba (antes de hacer scroll) todo lo necesario para decidir; debajo, pruebas y explicación.
 
+// Reseñas reales de A Lo Cubano en Google (capturas enviadas por el equipo). [archivo, ancho, alto, texto alternativo]
+const RESENAS: [string, number, number, string][] = [
+  ['r1', 512, 426, 'Dai Perdomo, 5 estrellas: «Nuestra experiencia en este lugar fue excelente de principio a fin. La comida estaba deliciosa…»'],
+  ['r2', 481, 288, 'Yusimi Domenech García, 5 estrellas: «Fue una experiencia maravillosa desde el buen trato del personal y su cariño hasta la riquísima comida…»'],
+  ['r3', 511, 392, 'Maidelys Barreto Oliver, 5 estrellas: «¡Una maravilla de restaurante cubano! La comida está buenísima…»'],
+  ['r4', 512, 202, 'Sybiem NiNo, 5 estrellas: «Hemos comido de lujo. Los dueños un amor, súper serviciales. Me sentí como en casa.»'],
+  ['r5', 472, 250, 'Marii Martinez, 5 estrellas: «El sitio es tranquilo, con un buen ambiente y con una comida increíble… 10/10. Super recomendado.»'],
+  ['r6', 467, 317, 'Isma VR, 5 estrellas: «¡Una experiencia de 5 estrellas de principio a fin!… Pidan los tamales.»'],
+  ['r7', 488, 265, 'Leonides Canuet, 5 estrellas: «He descubierto este sitio hoy y me ha parecido maravilloso… Volveré sin dudas.»'],
+  ['r8', 467, 332, 'Anhelina, 5 estrellas: «¡Es increíblemente delicioso!… ¡El mojito es insuperable! ¡Recomiendo mucho este restaurante!»'],
+  ['r9', 487, 238, 'Juan Hernández, 5 estrellas: «Vine con mi familia a comer y nos hemos quedado impresionados, todo de 10.»'],
+];
+
 const DUDAS_ARRIBA = [
   ['¿Tengo que salir yo en los vídeos?', 'No. Se puede grabar todo centrado en tu local, tus platos y tu espacio. Lo decides antes de grabar.'],
   ['Nunca he grabado un vídeo. ¿Es un problema?', 'No. Nosotros llevamos el guion y la cámara, y te decimos qué hacer en cada toma.'],
@@ -115,6 +128,26 @@ export default function Home() {
               ))}
             </ul>
 
+          </div>
+        </section>
+
+        {/* ── PARED DE RESEÑAS (prueba social justo después de la portada) ── */}
+        <section aria-labelledby="t-resenas" className="px-4 pb-16 pt-4 sm:px-6 md:pb-20">
+          <div className="mx-auto max-w-6xl">
+            <div className="text-center">
+              <p className="flex items-center justify-center gap-2 text-[16px] font-semibold"><span className="tracking-[.1em] text-[#F5B400]" aria-hidden>★★★★★</span> Reseñas reales en Google</p>
+              <h2 id="t-resenas" className="mx-auto mt-3 max-w-[22ch] text-[clamp(1.9rem,4vw,3rem)]">Así hablan de <span className="text-naranja">A Lo Cubano</span> sus clientes</h2>
+            </div>
+            <div className="mt-10 gap-4 [column-fill:_balance] sm:columns-2 lg:columns-3">
+              {RESENAS.map(([r, w, h, alt]) => (
+                <figure key={r} className="mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-[0_18px_40px_-30px_rgba(0,0,0,.4)]">
+                  <img src={`/img/resenas/${r}.webp`} alt={alt} width={w} height={h} loading="lazy" className="h-auto w-full" />
+                </figure>
+              ))}
+            </div>
+            <div className="mt-8 text-center">
+              <a href="#plan" className="btn btn-naranja w-full max-w-[420px] justify-center uppercase">Quiero lo mismo en mi negocio</a>
+            </div>
           </div>
         </section>
 
