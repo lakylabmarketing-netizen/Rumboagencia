@@ -7,7 +7,14 @@ export const CONTACT_EMAIL = 'lakylabmarketing@gmail.com'; // provisional
 // WhatsApp de Rumbo y mensajes que se abren ya escritos
 export const WHATSAPP = '34624911599';
 export const wa = (msg: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
-export const WA_HOLA = wa('Hola, tengo un local en Almería y quiero saber qué haríais para llenarlo en invierno.');
+export const WA_HOLA = wa('Hola, tengo un negocio en Almería y quiero saber qué haríais para conseguirme más clientes.');
+
+// Captación: regalo, filtro y garantía de la landing (cambiar aquí si cambian las condiciones)
+export const GUIA = { src: '/guia/mas-clientes-desde-google.pdf', titulo: 'Más clientes desde Google sin pagar publicidad' };
+export const FACTURACION_MINIMA = 200000; // € al año para recibir el plan personalizado
+export const GARANTIA = 'Garantía de 1 mes: si al terminar el primer mes tu ficha de Google y tus redes no han mejorado (más visitas, llamadas y clientes que el mes anterior), te devolvemos lo que has pagado de ese mes.';
+export const FACTURACION_RANGOS = ['Menos de 100.000 €', 'De 100.000 a 200.000 €', 'De 200.000 a 500.000 €', 'De 500.000 € a 1 millón', 'Más de 1 millón'];
+export const RANGOS_CUALIFICADOS = FACTURACION_RANGOS.slice(2);
 export const GOOGLE_FICHA = 'https://share.google/GnTpqiGGJO6bbH6Xn';
 
 // Páginas de la web, en el orden del menú
