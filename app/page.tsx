@@ -77,15 +77,22 @@ export default function Home() {
         {/* ── ARRIBA: una pregunta, una prueba y un botón (above the fold) ── */}
         <section aria-labelledby="t-hero" className="hero-fondo relative overflow-hidden px-4 pb-14 pt-6 sm:px-6 md:pb-20">
           {/* Fotos del equipo a los lados (en ordenador) */}
-          <img src="/img/equipo-1.webp" alt="" aria-hidden width={640} height={853} className="foto-equipo pointer-events-none absolute bottom-0 left-[max(0px,calc(50%-760px))] hidden h-[440px] w-auto lg:block xl:h-[500px]" />
-          <img src="/img/equipo-2.webp" alt="" aria-hidden width={640} height={772} className="foto-equipo pointer-events-none absolute bottom-0 right-[max(0px,calc(50%-760px))] hidden h-[440px] w-auto lg:block xl:h-[500px]" />
+          <figure className="pointer-events-none absolute bottom-0 left-[max(0px,calc(50%-760px))] m-0 hidden lg:block">
+            <img src="/img/equipo-1.webp" alt="Esteban, de Rumbo" width={640} height={853} className="foto-equipo h-[440px] w-auto xl:h-[500px]" />
+            <figcaption className="absolute bottom-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/90 px-4 py-1.5 text-center text-[15px] font-semibold shadow-[0_10px_30px_-15px_rgba(0,0,0,.4)]">Esteban <span className="font-normal text-gris">· Rumbo</span></figcaption>
+          </figure>
+          <figure className="pointer-events-none absolute bottom-0 right-[max(0px,calc(50%-760px))] m-0 hidden lg:block">
+            <img src="/img/equipo-2.webp" alt="Eneko, de Rumbo" width={640} height={772} className="foto-equipo h-[440px] w-auto xl:h-[500px]" />
+            <figcaption className="absolute bottom-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/90 px-4 py-1.5 text-center text-[15px] font-semibold shadow-[0_10px_30px_-15px_rgba(0,0,0,.4)]">Eneko <span className="font-normal text-gris">· Rumbo</span></figcaption>
+          </figure>
 
           <div className="relative mx-auto max-w-[820px] text-center">
             {/* En móvil, las dos caras pequeñas arriba */}
             <div className="mb-5 flex justify-center -space-x-3 lg:hidden">
-              <img src="/img/equipo-1.webp" alt="" width={64} height={64} className="h-16 w-16 rounded-full object-cover object-top ring-4 ring-white" />
-              <img src="/img/equipo-2.webp" alt="" width={64} height={64} className="h-16 w-16 rounded-full object-cover object-top ring-4 ring-white" />
+              <img src="/img/equipo-1.webp" alt="Esteban" width={64} height={64} className="h-16 w-16 rounded-full object-cover object-top ring-4 ring-white" />
+              <img src="/img/equipo-2.webp" alt="Eneko" width={64} height={64} className="h-16 w-16 rounded-full object-cover object-top ring-4 ring-white" />
             </div>
+            <p className="-mt-2 mb-4 text-[14px] font-semibold text-gris lg:hidden">Esteban y Eneko</p>
             <p className="etiqueta">Marketing para negocios locales en Almería</p>
             <h1 id="t-hero" className="mt-6 text-[clamp(2.3rem,5.4vw,4rem)] uppercase leading-[1.02]">¿Quieres más clientes <span className="text-naranja">en tu negocio?</span></h1>
             <p className="mx-auto mt-5 max-w-[40ch] text-[clamp(1.1rem,1.7vw,1.3rem)] leading-[1.45] text-gris">
