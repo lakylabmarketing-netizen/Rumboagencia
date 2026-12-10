@@ -4,6 +4,7 @@ import Icon, { WhatsIcon } from '@/components/Icon';
 import Reveal from '@/components/Reveal';
 import CountUp from '@/components/CountUp';
 import Galeria, { type Foto } from '@/components/Galeria';
+import FormPlan from '@/components/FormPlan';
 import { WA_HOLA, plans, servicePages, testimonials, wa } from '@/lib/content';
 
 // Página de venta: arriba (antes de hacer scroll) todo lo necesario para decidir; debajo, pruebas y explicación.
@@ -98,10 +99,23 @@ export default function Home() {
 
             <div>
               <p className="etiqueta">Marketing para restauración y ocio en Almería</p>
-              <h1 id="t-hero" className="mt-5 text-[clamp(2.4rem,5.4vw,4.4rem)]">En invierno tu local no tiene por qué <span className="text-naranja">estar vacío</span></h1>
+              <h1 id="t-hero" className="mt-5 text-[clamp(2.2rem,4.6vw,3.8rem)]">En invierno tu local no tiene por qué <span className="text-naranja">estar vacío</span></h1>
               <p className="mt-5 max-w-[44ch] text-[clamp(1.1rem,1.6vw,1.3rem)] leading-[1.5] text-gris">
-                Somos Rumbo, una agencia de marketing para restaurantes, bares y ocio en Almería. Vamos a tu local, grabamos los vídeos, los publicamos en tus redes y cuidamos tu ficha de Google para que te lleguen clientes también en invierno.
+                Grabamos tus vídeos, los publicamos en tus redes y cuidamos tu ficha de Google para que te lleguen clientes.
               </p>
+
+              {/* Formulario arriba del todo (above the fold), con las garantías debajo */}
+              <div id="plan" className="card mt-6 scroll-mt-28 p-5 ring-1 ring-naranja/50 shadow-[0_0_80px_-30px_rgba(240,78,23,.55)] sm:p-7">
+                <p className="text-[15px] font-semibold uppercase tracking-[.08em] text-naranja">Regalo</p>
+                <p className="mt-1 text-[clamp(1.3rem,2.2vw,1.6rem)] font-semibold leading-snug">Llévate gratis el Kit 100 reseñas en 90 días</p>
+                <p className="mt-1 text-[15px] text-gris">El sistema con el que A Lo Cubano pasó de 12 a 151 reseñas. Contesta 10 preguntas rápidas.</p>
+                <div className="mt-5"><FormPlan /></div>
+                <ul className="mt-5 grid gap-1.5 border-t border-line pt-4 text-[15px] text-gris">
+                  {['Gratis y sin compromiso', 'Te contestamos en menos de 24 h', 'Si facturas más de 200.000 €, revisión frente a tu competencia incluida'].map((t) => (
+                    <li key={t} className="flex items-start gap-2"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-naranja" />{t}</li>
+                  ))}
+                </ul>
+              </div>
 
               {/* Beneficios */}
               <ul className="mt-7 grid gap-3">
@@ -119,7 +133,7 @@ export default function Home() {
                 <p className="mt-2 text-[clamp(1.3rem,2.2vw,1.6rem)] font-semibold leading-snug">Una campaña en tu local para que te vean ya: vídeos, stories y publicaciones listos para tus redes.</p>
                 <div className="mt-5 flex flex-col gap-3 sm:flex-row">
                   <a href={WA_HOLA} target="_blank" rel="noopener" className="btn btn-whatsapp flex-1"><WhatsIcon className="h-7 w-7" /> Quiero llenar mi local</a>
-                  <a href="#contacto" className="btn btn-linea">Te llamamos</a>
+                  <a href="#plan" className="btn btn-linea">Quiero el kit gratis</a>
                 </div>
                 {/* Quitar el riesgo */}
                 <p className="mt-4 flex items-start gap-2 text-[15px] text-gris"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-naranja" />Campaña única, sin permanencia. Te contestamos en menos de 24 h y te decimos qué haríamos, sin compromiso.</p>
