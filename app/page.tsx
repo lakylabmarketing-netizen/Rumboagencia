@@ -106,7 +106,7 @@ export default function Home() {
               <img src="/img/equipo-2.webp" alt="Eneko" width={64} height={64} className="h-16 w-16 rounded-full object-cover object-top ring-4 ring-white" />
             </div>
             <p className="-mt-2 mb-4 text-[14px] font-semibold text-gris lg:hidden">Esteban y Eneko</p>
-            <p className="etiqueta">Marketing para negocios locales en Almería</p>
+            <p className="etiqueta whitespace-nowrap text-[13px] sm:text-[15px]">Marketing para negocios locales · Almería</p>
             <h1 id="t-hero" className="mt-6 text-[clamp(2.3rem,5.4vw,4rem)] uppercase leading-[1.02]">¿Quieres más clientes <span className="text-naranja">en tu negocio?</span></h1>
             <p className="mx-auto mt-5 max-w-[40ch] text-[clamp(1.1rem,1.7vw,1.3rem)] leading-[1.45] text-gris">
               Llevamos a un restaurante de Roquetas de <b className="text-current">12 a 151 reseñas</b> y a <b className="text-current">18.000 personas</b> viendo su ficha de Google en tres meses.
@@ -138,13 +138,15 @@ export default function Home() {
               <p className="flex items-center justify-center gap-2 text-[16px] font-semibold"><span className="tracking-[.1em] text-[#F5B400]" aria-hidden>★★★★★</span> Reseñas reales en Google</p>
               <h2 id="t-resenas" className="mx-auto mt-3 max-w-[22ch] text-[clamp(1.9rem,4vw,3rem)]">Así hablan de <span className="text-naranja">A Lo Cubano</span> sus clientes</h2>
             </div>
-            <div className="mt-10 gap-4 [column-fill:_balance] sm:columns-2 lg:columns-3">
+            {/* En móvil se deslizan de lado (se ve asomar la siguiente); en ordenador, muro en columnas */}
+            <div className="-mx-4 mt-8 flex snap-x snap-mandatory items-start gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:mt-10 sm:block sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 sm:[column-fill:_balance] sm:columns-2 lg:columns-3">
               {RESENAS.map(([r, w, h, alt]) => (
-                <figure key={r} className="mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-[0_18px_40px_-30px_rgba(0,0,0,.4)]">
+                <figure key={r} className="m-0 w-[84%] shrink-0 snap-center overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-[0_18px_40px_-30px_rgba(0,0,0,.4)] sm:mb-4 sm:w-auto sm:break-inside-avoid">
                   <img src={`/img/resenas/${r}.webp`} alt={alt} width={w} height={h} loading="lazy" className="h-auto w-full" />
                 </figure>
               ))}
             </div>
+            <p className="mt-2 text-center text-[14px] text-gris sm:hidden">Desliza para ver más →</p>
             <div className="mt-8 text-center">
               <a href="#plan" className="btn btn-naranja w-full max-w-[420px] justify-center uppercase">Quiero lo mismo en mi negocio</a>
             </div>
