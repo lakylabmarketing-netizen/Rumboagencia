@@ -4,6 +4,7 @@ import Icon, { WhatsIcon } from '@/components/Icon';
 import Reveal from '@/components/Reveal';
 import CountUp from '@/components/CountUp';
 import FormPlan from '@/components/FormPlan';
+import VideoPortada from '@/components/VideoPortada';
 import { WA_HOLA, plans, servicePages, testimonials, wa } from '@/lib/content';
 
 // Página de venta: arriba (antes de hacer scroll) todo lo necesario para decidir; debajo, pruebas y explicación.
@@ -89,14 +90,15 @@ export default function Home() {
       <main id="contenido" className="pagina-clara">
         {/* ── ARRIBA: una pregunta, una prueba y un botón (above the fold) ── */}
         <section aria-labelledby="t-hero" className="hero-fondo relative overflow-hidden px-4 pb-14 pt-6 sm:px-6 md:pb-20">
-          <div className="relative mx-auto max-w-[820px] text-center">
+          <div className="relative mx-auto grid max-w-wrap items-center gap-10 lg:grid-cols-[1.15fr_.85fr] lg:gap-14">
+          <div className="mx-auto max-w-[820px] text-center lg:mx-0 lg:text-left">
             <p className="etiqueta whitespace-nowrap text-[13px] sm:text-[15px]">Marketing para negocios locales · Almería</p>
             <h1 id="t-hero" className="mt-6 text-[clamp(2.3rem,5.4vw,4rem)] uppercase leading-[1.02]">¿Quieres más clientes <span className="text-naranja">en tu negocio?</span></h1>
-            <p className="mx-auto mt-5 max-w-[40ch] text-[clamp(1.1rem,1.7vw,1.3rem)] leading-[1.45] text-gris">
+            <p className="mx-auto mt-5 max-w-[40ch] text-[clamp(1.1rem,1.7vw,1.3rem)] lg:mx-0 leading-[1.45] text-gris">
               Llevamos a un restaurante de Roquetas de <b className="text-current">12 a 151 reseñas</b> y a <b className="text-current">18.000 personas</b> viendo su ficha de Google en tres meses.
             </p>
             {/* Prueba social real: reseñas de A Lo Cubano y la frase de Manuel */}
-            <div className="mx-auto mt-7 flex max-w-[560px] items-center gap-4 rounded-3xl border border-line bg-white/80 p-4 text-left shadow-[0_20px_60px_-35px_rgba(0,0,0,.35)] backdrop-blur">
+            <div className="mx-auto mt-7 flex max-w-[560px] items-center gap-4 rounded-3xl lg:mx-0 border border-line bg-white/80 p-4 text-left shadow-[0_20px_60px_-35px_rgba(0,0,0,.35)] backdrop-blur">
               <img src="/img/manuel-cara.webp" alt="Manuel, dueño de A Lo Cubano" width={64} height={64} className="h-16 w-16 shrink-0 rounded-full object-cover" />
               <div>
                 <p className="flex flex-wrap items-center gap-x-2 text-[15px] font-semibold"><span className="tracking-[.1em] text-[#F5B400]" aria-label="5 estrellas">★★★★★</span><span className="whitespace-nowrap">151 reseñas en Google</span></p>
@@ -106,12 +108,23 @@ export default function Home() {
             </div>
             <a href="#plan" className="btn btn-naranja mt-7 w-full max-w-[520px] justify-center !px-8 text-[clamp(1.15rem,2vw,1.4rem)] uppercase">Quiero más clientes</a>
             {/* Quitar el riesgo, justo debajo del botón */}
-            <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px] text-gris">
+            <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px] text-gris lg:justify-start">
               {['Gratis y sin compromiso', 'Respuesta en 24 h', 'Primeros vídeos en 7 días'].map((t) => (
                 <li key={t} className="flex items-center gap-2"><Icon name="check" className="h-4 w-4 text-naranja" />{t}</li>
               ))}
             </ul>
+          </div>
 
+          {/* Imagen nuestra: grabando en un negocio real (vídeo en ordenador, foto en móvil) */}
+          <figure className="relative m-0 mx-auto w-full max-w-[420px] overflow-hidden rounded-[2rem] bg-black shadow-[0_40px_90px_-40px_rgba(0,0,0,.6)] ring-1 ring-black/5 lg:max-w-none">
+            <div className="aspect-[4/5]">
+              <VideoPortada src="/video/grabando-loop.mp4" poster="/img/grabando-poster.jpg" alt="Rumbo grabando un vídeo en la terraza de A Lo Cubano" />
+            </div>
+            <figcaption className="absolute bottom-4 left-4 right-4 flex items-center gap-3 rounded-2xl bg-white/90 px-4 py-3 text-left backdrop-blur">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-naranja text-ink"><span className="h-2.5 w-2.5 rounded-full bg-ink" /></span>
+              <span className="text-[15px] leading-tight"><b className="block font-semibold">Así trabajamos</b><span className="text-gris">Grabando en A Lo Cubano, Roquetas de Mar</span></span>
+            </figcaption>
+          </figure>
           </div>
         </section>
 
